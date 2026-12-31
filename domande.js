@@ -1,0 +1,43 @@
+/* Le domande, nell'ordine. ok = posizione della risposta giusta, contando da zero. */
+window.DOMANDE = [
+  { id: "fatto", tipo: "piu", n: "Che cosa hai già fatto", d: "Quali di queste cose hai già fatto con l'AI?", aiuto: "Puoi sceglierne più di una.",
+    o: ["Farle una domanda o farle riscrivere un testo", "Caricare un documento e farci domande sopra", "Farle creare o modificare un file Excel", "Farle fare una ricerca sul web, con le fonti", "Collegarla alla posta, al calendario o ai file aziendali", "Creare un progetto con istruzioni e documenti", "Scrivere una skill", "Farle fare un lavoro da sola, a orari fissi", "Nessuna di queste"] },
+  { id: "foto", tipo: "foto", n: "Dalla foto al verbale", s: "Hai preso questi appunti a mano durante una riunione e li hai fotografati.", d: "Puoi far scrivere il verbale all'AI?", ok: 0,
+    o: ["Si può fare", "Prima riscrivo gli appunti al computer, poi li incollo", "Non si può fare: l'AI non legge le foto"],
+    g: "Si può fare: alleghi la foto e chiedi il verbale.", p: "L'AI legge le foto, anche la scrittura a mano. Se una parola è dubbia, conviene controllarla." },
+  { id: "ferie", n: "Le tue ferie", d: "Apri Claude per la prima volta e chiedi «Quante ferie mi restano?». Che cosa succede?", ok: 2,
+    o: ["Me lo dice", "Me lo dice se scrivo nome e cognome", "Non può saperlo: non vede i dati della mia azienda"], p: "Claude vede solo quello che gli dai o gli colleghi." },
+  { id: "excel", tipo: "excel", n: "I fornitori più pagati", s: "In questo Excel ci sono le spese dell'anno, ogni riga è una spesa fatta con un fornitore. Il tuo capo vuole i cinque fornitori a cui è stato pagato di più nell'anno e vuole poter ricontrollare i conti nel file.", d: "Quale richiesta mandi a Claude?", ok: 2,
+    o: ["Leggi tutte le righe con attenzione e dimmi i cinque fornitori più pagati, con il totale di ognuno.", "Analizza le spese e prepara un report completo sui fornitori, con grafici, commenti e consigli.", "Aggiungi un foglio con i cinque fornitori più pagati, con le formule, e segnalami i nomi scritti in modi diversi.", "Aggiungi un foglio con i cinque fornitori più pagati e il totale di ognuno."],
+    p: "Rossi Trasporti era scritto in tre modi: se non chiedi di segnalarlo, la classifica può essere sbagliata. E senza formule il capo non può ricontrollare i conti.",
+    righe: [["07/01", "Edil Nord", "Lavori sede", 4200], ["09/01", "Rossi Trasporti", "Consegne", 1850], ["12/01", "Carta & Co", "Cancelleria", 640], ["14/01", "ROSSI TRASPORTI SRL", "Consegne", 2100], ["15/01", "Pulizie Lampo", "Pulizie", 1200], ["19/01", "Verdi Catering", "Evento", 980], ["21/01", "Rossi Trasp.", "Consegne", 760], ["22/01", "Edil Nord", "Lavori sede", 3100], ["26/01", "Rossi Trasporti", "Trasloco", 2400], ["28/01", "Carta & Co", "Stampe", 870], ["02/02", "Pulizie Lampo", "Pulizie", 1200], ["04/02", "ROSSI TRASPORTI SRL", "Consegne", 1950]] },
+  { id: "cliente", tipo: "mail", n: "La risposta al cliente", s: "Una cliente ti scrive. Le consegne stanno nel programma della logistica, <b>che tu consulti a parte</b>. Hai incollato la sua mail in Claude e gli hai chiesto una risposta.", d: "La manderesti così?", ok: 2,
+    o: ["Sì, la mando", "No"], frasi: ["Gentile Giulia, grazie per averci scritto e ci scusiamo per il ritardo.", "Capisco che questa attesa le crei un problema.", "Il suo ordine è in viaggio e riceverà tutto entro mercoledì.", "Se ha altre domande, può rispondere a questa mail.", "Un cordiale saluto, Anna"],
+    g: "No: va tolta la frase «riceverà tutto entro mercoledì».", p: "La data sta nel programma della logistica, che Claude non vede. Non avendola, ne ha scritta una plausibile." },
+  { id: "stile", n: "Una mail che sembri tua", d: "Hai fatto scrivere una mail all'AI. È corretta, ma non sembra scritta da te. Che cosa fai?", ok: 0,
+    o: ["Le incollo tre mie mail e le chiedo di seguire quello stile", "Le chiedo di scrivere in modo più naturale e umano", "La correggo in Outlook: dalla prossima volta avrà imparato il mio stile"], p: "Gli esempi spiegano lo stile meglio degli aggettivi. Le correzioni fatte in Outlook, invece, l'AI non le vede." },
+  { id: "contratto", n: "Il contratto di 40 pagine", d: "Vuoi sapere come si disdice un contratto di 40 pagine. Che cosa chiedi all'AI?", ok: 1,
+    o: ["Un riassunto del contratto", "Come si disdice, e a che pagina è scritto", "Se il contratto va bene"], p: "Una domanda precisa dà una risposta precisa, e con il numero di pagina la controlli in un minuto." },
+  { id: "legge", n: "La legge citata", d: "L'AI cita una legge, con numero e data. La metti in una lettera?", ok: 2,
+    o: ["Sì, i dettagli ci sono", "Sì, se mi conferma che è sicura", "Prima cerco la legge e controllo"], p: "L'AI può inventare anche i dettagli, e può confermarli se glielo chiedi. Si controlla sulla fonte." },
+  { id: "curriculum", n: "I cinque curriculum", d: "Vuoi far riassumere cinque curriculum, ma hai solo il tuo account personale. Che cosa fai?", ok: 2,
+    o: ["Li carico", "Li carico e poi cancello la chat", "Non li carico: chiedo quale strumento posso usare in azienda"], p: "Sono dati personali di altre persone: vanno trattati solo con gli strumenti approvati dall'azienda." },
+  { id: "diverse", n: "Due risposte diverse", d: "Fai due volte la stessa domanda all'AI e ricevi risposte diverse. Perché?", ok: 0,
+    o: ["È normale: ogni volta scrive una risposta nuova", "Si è rotta", "La seconda è quella giusta"], p: "L'AI non ripesca una risposta già pronta: la scrive ogni volta da capo." },
+  { id: "lunedi", n: "Il report del lunedì", d: "Ogni lunedì ridai all'AI le stesse istruzioni per lo stesso report. Come lo eviti?", ok: 1,
+    o: ["Le ricopio da un file Word", "Le salvo in un progetto o in una skill", "Non si può evitare"], p: "Un progetto o una skill conservano le istruzioni: le scrivi una volta sola." },
+  { id: "scrivere", oltre: 1, n: "Che cosa scrivere in una skill", d: "Vuoi creare una skill per il report del lunedì. Che cosa ci scrivi dentro?", ok: 2,
+    o: ["L'ultimo report, così Claude lo copia", "Tutto quello che so sull'azienda, così ha più contesto", "Quando usarla, i passaggi da seguire e com'è fatto il report finale"], p: "Una skill è una procedura: quando serve, come si fa, che cosa deve uscire." },
+  { id: "descrizione", oltre: 1, n: "La skill che non parte", s: "Un collega scrive «Mi prepari i numeri della settimana?» e Claude non usa la skill. La descrizione attuale della skill dice: «Questa skill crea il report».", d: "Come la riscrivi?", ok: 1,
+    o: ["«Crea report professionali, chiari, completi e precisi per tutta l'azienda»", "«Da usare quando qualcuno chiede il report del lunedì o i numeri della settimana»", "«Legge le vendite, calcola i totali e scrive un report di una pagina»"], p: "Claude decide se usare una skill leggendo la descrizione. Deve dire quando serve." },
+  { id: "troppo", oltre: 1, n: "La skill che parte troppo", d: "Ora la skill parte anche quando qualcuno chiede il report annuale. Che cosa fai?", ok: 0,
+    o: ["Aggiungo alla descrizione: «Non usarla per i report mensili o annuali»", "Accorcio i passaggi, così Claude si confonde meno", "La cancello e ne scrivo una nuova per ogni report"], p: "Nella descrizione si può scrivere anche quando la skill non serve." },
+  { id: "mcp", oltre: 1, n: "Collegare un programma", s: "Il programma delle presenze del personale non è tra le app che Claude sa già collegare. Vuoi chiedergli «Chi è in ferie domani?».", d: "Qual è il modo giusto per collegarlo?", ok: 2,
+    o: ["Incollo in chat la chiave API del programma, e Claude si collega", "Scrivo una skill con l'indirizzo e la password del programma", "Un server MCP, che fa da ponte tra Claude e le API del programma"], p: "Il server MCP collega Claude al programma senza mettere chiavi e password in una chat o in una skill." },
+  { id: "aperta", tipo: "aperta", n: "Il lavoro da far fare all'AI", d: "Quale lavoro vorresti far fare all'AI?", aiuto: "Bastano una o due righe. Questa domanda non ha punteggio." }
+];
+/* Livelli: soglie di partenza, da tarare con persone vere. base = giuste su 10, oltre = giuste su 4. */
+window.LIVELLO = (base, oltre) => base >= 8 && oltre >= 3 ? ["Esperto", "Conosci già le skill e i collegamenti. Puoi preparare strumenti da usare anche con i colleghi."]
+  : base >= 8 ? ["Autonomo", "Sai chiedere, controllare e riusare il lavoro. Il prossimo passo sono le skill e i collegamenti."]
+  : base >= 5 ? ["Primi passi", "Conosci le basi. Il prossimo passo è fare richieste più precise e controllare i risultati."]
+  : ["Parti da zero", "Si comincia da che cosa sa fare l'AI, che cosa vede e che cosa va controllato."];
